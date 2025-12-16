@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+/* Dark mode base styles */
+:root {
+  --bg-light: #ffffff;
+  --text-light: #1f2937;
+  --bg-dark: #111827;
+  --text-dark: #f3f4f6;
+}
+
+/* Dark mode classes */
+.dark {
+  color-scheme: dark;
+}
+
+.dark body {
+  background-color: var(--bg-dark);
+  color: var(--text-dark);
+}
+
+body {
+  background-color: var(--bg-light);
+  color: var(--text-light);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Ensure light mode is default by removing any dark class from HTML initially */
+html:not(.dark) body {
+  background-color: #ffffff;
+  color: #1f2937;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #374151;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #4b5563;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #6b7280;
+}
